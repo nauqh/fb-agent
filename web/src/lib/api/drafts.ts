@@ -13,7 +13,7 @@ export interface DraftFilter {
   /** `"all"` means every status - the server takes no filter rather than one. */
   status?: DraftStatus | "all";
   page_id?: number;
-  /** Newest this many. The server's default is 500. */
+  /** Newest this many. The server's default is 100. */
   limit?: number;
 }
 

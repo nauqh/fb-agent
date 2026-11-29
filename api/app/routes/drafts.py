@@ -484,7 +484,7 @@ async def create_manual_draft(
 def list_drafts(
     status: DraftStatus | None = Query(None),
     page_id: int | None = Query(None),
-    limit: int = Query(500, ge=1, le=1000),
+    limit: int = Query(100, ge=1, le=1000),
     session: Session = Depends(get_session),
 ) -> list[Draft]:
     query = select(Draft)
@@ -496,8 +496,9 @@ def list_drafts(
     # and re-polls the whole filtered list every 2s while anything is
     # generating, so unbounded meant the poll grew a megabyte at a time,
     # forever - only rejected and failed drafts are ever pruned
-    # (`media.prune_drafts`). Five hundred covers a month of daily
-    # runs; beyond it the oldest fall off the *queue*, not out of existence:
+    # (`media.prune_drafts`). A hundred is about two weeks of a Page's
+    # drafts, and 500 made each read ~1.4MB of Supabase egress (2026-11-29);
+    # beyond it the oldest fall off the *queue*, not out of existence:
     # each is still addressable by id, and Metricool holds what it published.
     return list(
         session.exec(query.order_by(Draft.created_at.desc()).limit(limit)).all()

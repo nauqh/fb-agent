@@ -2333,13 +2333,13 @@ def test_drafts_list_returns_a_capped_newest_first_page(client, session, page):
     now = datetime.now(timezone.utc)
     session.add_all(
         Draft(page_id=page.id, topic=str(i), created_at=now - timedelta(seconds=i))
-        for i in range(501)
+        for i in range(101)
     )
     session.commit()
 
     rows = client.get("/drafts").json()
-    assert len(rows) == 500
-    assert [row["topic"] for row in rows] == [str(i) for i in range(500)]
+    assert len(rows) == 100
+    assert [row["topic"] for row in rows] == [str(i) for i in range(100)]
 
     narrower = client.get("/drafts?limit=2").json()
     assert [row["topic"] for row in narrower] == ["0", "1"]
