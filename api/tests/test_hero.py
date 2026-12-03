@@ -68,9 +68,7 @@ def transport(monkeypatch):
 
     def install(*script):
         models = FakeModels(script)
-        monkeypatch.setattr(
-            hero.genai, "Client", lambda **_kwargs: SimpleNamespace(models=models)
-        )
+        monkeypatch.setattr(hero, "_client", lambda _key: SimpleNamespace(models=models))
         return models
 
     return install

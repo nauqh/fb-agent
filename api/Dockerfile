@@ -50,6 +50,11 @@ RUN uv sync --frozen --no-cache --no-dev
 COPY --from=pot-server /usr/local/bin/node /usr/local/bin/node
 COPY --from=pot-server /bgutil/server /opt/bgutil-server
 
+# Two malloc arenas, not up to 8 per core: image buffers freed on the draft
+# worker threads stayed in per-thread arenas, and memory grew ~8 MB per draft
+# until a redeploy (1.4 GB to 4.7 GB over 2026-11-12..24).
+ENV MALLOC_ARENA_MAX=2
+
 # Run the application.
 #
 # The token server starts in the background first; if it dies, downloads

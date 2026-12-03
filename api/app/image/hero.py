@@ -8,6 +8,7 @@ overlay re-composites; it does not re-buy the picture.
 
 import io
 import time
+from functools import lru_cache
 from typing import NamedTuple
 
 import httpx
@@ -159,6 +160,12 @@ def aspect_ratio_for(width: int, height: int) -> str:
     return min(SUPPORTED_RATIOS, key=lambda name: abs(SUPPORTED_RATIOS[name] - target))
 
 
+@lru_cache(maxsize=1)
+def _client(api_key: str) -> genai.Client:
+    """One client per process: a new one per hero kept ~80 KB per call (2026-12-03)."""
+    return genai.Client(api_key=api_key)
+
+
 def generate(
     prompt: str,
     hero_height_px: int,
@@ -214,7 +221,7 @@ def generate(
     if not settings.gemini_api_key:
         raise HeroError("missing GEMINI_API_KEY")
 
-    client = genai.Client(api_key=settings.gemini_api_key)
+    client = _client(settings.gemini_api_key)
     ratio = aspect_ratio_for(layout.image.width, hero_height_px)
     config = types.GenerateContentConfig(
         system_instruction=None if raw else brief(layout, page_name, page, style),
