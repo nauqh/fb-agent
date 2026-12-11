@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ImageIcon, Loader2, Sparkles, X } from "lucide-react";
+import { ImageIcon, Loader2, PenLine, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { ComposedImage } from "@/components/composed-image";
@@ -608,7 +608,7 @@ function FromATopic() {
         {running ? (
           <Loader2 className="size-4 animate-spin" />
         ) : (
-          <Sparkles className="size-4" />
+          <PenLine className="size-4" />
         )}
         Generate 1 draft
       </Button>

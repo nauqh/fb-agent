@@ -186,6 +186,11 @@ export function ReviewList() {
             </div>
           </div>
         ) : (
+          // Scrolls sideways below the table's width; the card's
+          // `overflow-hidden` alone clipped Status off a phone screen.
+          // `relative` so the header's `sr-only` label is clipped here too,
+          // not positioned against the page and widening it.
+          <div className="relative overflow-x-auto">
           <table className="w-full min-w-[980px]">
             <thead>
               <tr className="border-b bg-muted/30 text-left text-xs text-muted-foreground">
@@ -237,6 +242,7 @@ export function ReviewList() {
               </tbody>
             ))}
           </table>
+          </div>
         )}
 
         <QueuePagination

@@ -37,8 +37,8 @@ const STALE_AFTER_HOURS = 26;
 /**
  * How long without a run before the automation is treated as stopped.
  *
- * A little over a day rather than exactly one: GitHub runs scheduled workflows
- * late often enough - ten to thirty minutes is ordinary - that a 24h threshold
+ * A little over a day rather than exactly one: a cron tick can land late
+ * often enough - ten to thirty minutes is ordinary - that a 24h threshold
  * would cry wolf on a perfectly healthy night.
  */
 
@@ -261,10 +261,15 @@ export default function AutoDraftsScreen() {
           the weight, the words between them stay muted, and it costs one line
           where three boxes cost a band across the screen. */}
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 px-0.5 text-sm text-muted-foreground">
-        <Figure
-          value={now && nextAt ? until(new Date(nextAt), now) : "-"}
-          label="until the next run"
-        />
+        {/* A past next run means the timer missed its tick; "0m" read as imminent. */}
+        {now && nextAt && new Date(nextAt) <= now ? (
+          <Figure value="Overdue" label="next run" />
+        ) : (
+          <Figure
+            value={now && nextAt ? until(new Date(nextAt), now) : "-"}
+            label="until the next run"
+          />
+        )}
         <span aria-hidden>·</span>
         <Figure value={`~${expected}`} label="drafts expected" />
         <span aria-hidden>·</span>
@@ -312,7 +317,7 @@ export default function AutoDraftsScreen() {
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <span>
             Nothing has run since {timeAgo(lastRunAt ?? null)}. The schedule may
-            have stopped - check the Auto-drafts workflow on GitHub.
+            have stopped - check the scheduler cron service on Railway.
           </span>
         </p>
       ) : null}

@@ -10,8 +10,8 @@ import {
   Loader2,
   Rocket,
   RotateCcw,
+  RefreshCw,
   Search,
-  Sparkles,
   TriangleAlert,
   X,
 } from "lucide-react";
@@ -1056,7 +1056,7 @@ export function DraftDetail({
                   {imageWork === "hero" ? (
                     <Loader2 className="size-3.5 animate-spin" />
                   ) : (
-                    <Sparkles className="size-3.5" />
+                    <RefreshCw className="size-3.5" />
                   )}
                   Regenerate
                 </Button>
@@ -1394,7 +1394,7 @@ export function DraftDetail({
               {imageWork === "inset-find" ? (
                 <Loader2 className="size-3.5 animate-spin" />
               ) : (
-                <Sparkles className="size-3.5" />
+                <Search className="size-3.5" />
               )}
               Find with AI
             </Button>

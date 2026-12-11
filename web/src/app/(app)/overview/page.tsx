@@ -8,8 +8,8 @@ import {
   ChevronRight,
   ExternalLink,
   Loader2,
+  PenLine,
   Repeat2,
-  Sparkles,
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
@@ -1261,7 +1261,7 @@ function SavedRow({
                 onClick={onReuse}
                 title="Write this story again - a fresh hook, caption, first comment and image."
               >
-                <Sparkles className="size-3.5" />
+                <PenLine className="size-3.5" />
                 Write again
               </Button>
               {saved.permalink_url ? (

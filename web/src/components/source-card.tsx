@@ -353,9 +353,12 @@ function SourceThumbnail({
     // A picture that loaded and failed is a broken tile, not an absent one -
     // `ImageOff` marks real damage rather than a post that simply had no image.
     return (
-      <div className={cn(tile, "flex items-center justify-center bg-muted", className)}>
+      <div
+        className={cn(tile, "flex items-center justify-center bg-muted", className)}
+        title="Image link expired. Sync fetches a fresh one."
+      >
         <ImageOff className="size-5.5 text-muted-foreground/45" aria-hidden />
-        <span className="sr-only">Image unavailable</span>
+        <span className="sr-only">Image link expired. Sync fetches a fresh one.</span>
       </div>
     );
   }

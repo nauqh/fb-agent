@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, RefreshCw } from "lucide-react";
+import { Loader2, PenLine, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 
 import { Input } from "@/components/ui/input";
@@ -90,6 +90,8 @@ export function Regenerate({
       >
         {busy ? (
           <Loader2 className="size-3 animate-spin" />
+        ) : empty ? (
+          <PenLine className="size-3" />
         ) : (
           <RefreshCw className="size-3" />
         )}

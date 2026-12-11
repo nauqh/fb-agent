@@ -30,6 +30,8 @@ export function ScreenHeader({
     // height whether or not the screen has a hint line under it.
     <div className="flex shrink-0 items-start justify-between gap-6 pb-5">
       <div className="space-y-1">
+        {/* React hoists this into <head>, so each open tab names its screen. */}
+        <title>{`${title} - Social Agent`}</title>
         <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
         {hint ? <p className="text-sm text-muted-foreground">{hint}</p> : null}
       </div>

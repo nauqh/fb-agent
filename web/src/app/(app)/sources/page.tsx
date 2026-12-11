@@ -46,7 +46,7 @@ export default function SourcesScreen() {
       <Tabs defaultValue="competitors" className="flex min-h-0 flex-1 flex-col gap-4">
         {/* `*:` reaches the triggers, so the width and padding live in one
             place instead of being repeated on each of the three. */}
-        <TabsList className="shrink-0 *:min-w-28 *:px-4">
+        <TabsList className="max-w-full shrink-0 overflow-x-auto sm:*:min-w-28 sm:*:px-4">
           <TabsTrigger value="shortlist">Shortlisted</TabsTrigger>
           <TabsTrigger value="competitors">Competitors</TabsTrigger>
           <TabsTrigger value="tweets">Tweets</TabsTrigger>
@@ -269,7 +269,7 @@ function CompetitorsTab() {
       ) : data.length === 0 ? (
         <EmptyGrid reach={reach} error={reachError} />
       ) : (
-        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(360px,1fr))]">
+        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(360px,100%),1fr))]">
           {data?.map((item) => (
             <SourceCard
               key={item.id}
@@ -471,7 +471,7 @@ function RssTab() {
         // `!data` for the same reason as the Competitors tab above.
         <CardGridLoading />
       ) : (
-        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(360px,1fr))]">
+        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(360px,100%),1fr))]">
           {data.items.map((item) => (
             <SourceCard
               key={item.external_id}
@@ -577,7 +577,7 @@ function GeminiShortlist({ toggle }: { toggle: ReactNode }) {
           Nothing new found. Search again, or widen the instructions.
         </p>
       ) : (
-        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(360px,1fr))]">
+        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(360px,100%),1fr))]">
           {items.map((item) => (
             <SourceCard
               key={item.external_id}
@@ -677,7 +677,7 @@ function RssShortlist({ toggle }: { toggle: ReactNode }) {
           Nothing unused fits right now. Run again later, or widen the instructions.
         </p>
       ) : (
-        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(360px,1fr))]">
+        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(360px,100%),1fr))]">
           {data.items.map((item) => (
             <SourceCard
               key={`${item.kind}:${item.external_id}`}
@@ -752,7 +752,7 @@ function PasteLookupTab({
           {emptyHint}
         </p>
       ) : (
-        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(360px,1fr))]">
+        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(360px,100%),1fr))]">
           {found.map((item) => (
             <SourceCard
               key={item.external_id}

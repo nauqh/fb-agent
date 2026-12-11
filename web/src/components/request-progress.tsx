@@ -25,7 +25,7 @@ export function RequestProgress() {
       aria-label={pending ? "Loading" : undefined}
       data-pending={pending}
       role="status"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-0.5 opacity-0 transition-opacity delay-100 duration-150 data-[pending=true]:opacity-100"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-0.5 overflow-hidden opacity-0 transition-opacity delay-100 duration-150 data-[pending=true]:opacity-100"
     >
       <div className="absolute inset-y-0 w-1/3 animate-progress-sweep bg-gold" />
     </div>

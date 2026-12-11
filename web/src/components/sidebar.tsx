@@ -636,8 +636,10 @@ export function Sidebar({
               The nav's gap only separates *its* children, and this whole group
               is one of them - so Settings and Global were butted flush together
               while every row above them had 2px of air. `lg:` only: below it
-              the nav is a horizontal bar and this group rides in its flow. */}
-          <div className="lg:mt-auto lg:flex lg:flex-col lg:gap-0.5 lg:border-t lg:pt-2">
+              the nav is a horizontal bar and this group rides in its flow, as a row:
+              a block here stacked Settings over Global and stretched every
+              item in the bar to that height. */}
+          <div className="flex gap-1 lg:mt-auto lg:flex-col lg:gap-0.5 lg:border-t lg:pt-2">
             {/* Only mounted when there is something in flight, so the footer
                 does not reserve an empty strip above Settings. */}
             {generating ? (

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Loader2, Sparkles, X } from "lucide-react";
+import { Loader2, PenLine, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { generate, publishMode } from "@/lib/api/drafts";
@@ -333,7 +333,7 @@ export function CartPanel() {
         {running ? (
           <Loader2 className="size-4 animate-spin" />
         ) : (
-          <Sparkles className="size-4" />
+          <PenLine className="size-4" />
         )}
         Generate
       </Button>
