@@ -556,6 +556,9 @@ class Settings(BaseSettings):
     """Explicit ffmpeg binary location. Normally found on PATH; this exists so
     a winget install that a fresh shell has not seen on PATH is available
     without editing the environment."""
+    youtube_enabled: bool = True
+    """The production image disables the entire Shorts tool, including routes."""
+
     youtube_worker_enabled: bool = True
     """Off in tests (conftest autouse fixture sets it false) so the worker
     thread never runs against the throwaway database. On in production - a

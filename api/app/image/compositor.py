@@ -325,6 +325,7 @@ def circular_portrait(
         raise CompositeError(f"the inset portrait did not decode ({error})") from error
 
     face = _cover(source, diameter, diameter)
+    source.close()
     mask = Image.new("L", (diameter * SUPERSAMPLE,) * 2, 0)
     ImageDraw.Draw(mask).ellipse(
         (0, 0, diameter * SUPERSAMPLE - 1, diameter * SUPERSAMPLE - 1), fill=255
@@ -471,6 +472,8 @@ def compose(
         ),
         (0, 0),
     )
+
+    source.close()
 
     # `alpha_composite`, not `paste`: a panel below full opacity has to blend
     # with what is under it, and `paste` would replace those pixels with a

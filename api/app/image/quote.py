@@ -316,13 +316,15 @@ def compose(
             str(API_DIR / quote.emphasis_path),
         ],
     )
-    canvas = Image.new("RGBA", (width, height), quote.background)
-    if hero is not None:
+    if hero is None:
+        canvas = Image.new("RGBA", (width, height), quote.background)
+    else:
         try:
             picture = Image.open(io.BytesIO(hero)).convert("RGBA")
         except OSError as error:
             raise CompositeError(f"the photo did not decode ({error})") from error
         canvas = _cover(picture, width, height, hero_x_ratio, hero_y_ratio, hero_zoom)
+        picture.close()
         # Clear above the fade, a ramp through it, solid from mid-quote down.
         fade = max(1, round(height * layout.panel.fade_ratio))
         alpha = Image.new("L", (width, height), 0)

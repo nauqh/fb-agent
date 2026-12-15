@@ -1,8 +1,7 @@
 """FastAPI app: routers, the API-key middleware, the `/assets` mount, and the
 startup sweeps for work a restart interrupted.
 
-Both tools are served from this one process - the Facebook side under the
-routers below, the Shorts tool under `app.youtube`. See docs/design.md.
+When enabled, the Shorts tool shares this process. See docs/design.md.
 """
 
 import secrets
@@ -30,9 +29,6 @@ from app.routes import (
     sources,
 )
 from app.settings import API_DIR, layout, settings
-from app.youtube import process as youtube_worker
-from app.youtube import routes as youtube_routes
-from app.youtube import sources as youtube_sources
 
 
 @asynccontextmanager
@@ -45,18 +41,15 @@ async def lifespan(_app: FastAPI):
         stranded = generate.sweep_stranded(session)
     if stranded:
         logger.info("Marked {} draft(s) failed: a restart interrupted them", stranded)
-    # Same for processed videos: a restart mid-job leaves `youtube_job` rows at
-    # `processing`.
-    with Session(get_engine()) as session:
-        job_stranded = youtube_worker.sweep_stranded(session)
-    if job_stranded:
-        logger.info("Marked {} YouTube job(s) failed: a restart interrupted them", job_stranded)
-    # Before any job runs: turn YTDLP_COOKIES_B64 into the file yt-dlp wants.
-    # A host that rebuilds its disk every deploy can only be handed a variable.
-    youtube_sources.install_cookies_from_env()
-    # The one consumer of `youtube_job` rows. Five videos a day; a daemon thread
-    # in the API process replaces the old VPS pm2 worker + Redis queue.
-    youtube_worker.start()
+    if settings.youtube_enabled:
+        from app.youtube import process, sources
+
+        with Session(get_engine()) as session:
+            job_stranded = process.sweep_stranded(session)
+        if job_stranded:
+            logger.info("Marked {} YouTube job(s) failed: a restart interrupted them", job_stranded)
+        sources.install_cookies_from_env()
+        process.start()
     # Cuts the bucket: month prefixes older than the retention window go, at
     # startup and once a day after. See `media.purge_old_months`.
     media.start_purge_worker()
@@ -157,7 +150,10 @@ app.include_router(prompts.templates_router)
 app.include_router(prompts.router)
 app.include_router(schedule.router)
 app.include_router(sources.router)
-app.include_router(youtube_routes.router)
+if settings.youtube_enabled:
+    from app.youtube import routes as youtube_routes
+
+    app.include_router(youtube_routes.router)
 
 
 @app.get("/health")
